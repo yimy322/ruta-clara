@@ -160,6 +160,12 @@ supabase/
 docs/             # Hoja de ruta, contexto y decisiones, capturas
 ```
 
+## Presentación y pruebas
+
+- **Presentación del Proyecto Final** (14 diapositivas, descargable como .pptx o PDF): https://claude.ai/artifact/5BEkvJMrYegnFMSVrpU8qa
+- **Pruebas de funcionamiento:** [`docs/PRUEBAS.md`](docs/PRUEBAS.md) · 49/49 casos pasan.
+- **Evaluación de usabilidad:** [`docs/USABILIDAD.md`](docs/USABILIDAD.md) · recorrido cognitivo + heurísticas de Nielsen; 7 hallazgos confirmados y corregidos.
+
 ## Documentación y diseño
 
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): fases, estado y guías.

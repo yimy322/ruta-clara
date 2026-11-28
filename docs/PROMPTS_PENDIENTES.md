@@ -41,7 +41,7 @@ Actualizado: **26 de noviembre de 2026**. Prompts para Claude Code **que todaví
 | 23 | 8.0 · Lista para la demo | ✅ ejecutado el 28/11 |
 | 24 | 8.1 · README y repositorio | ✅ ejecutado el 28/11 |
 | 25 | 8.2 · Evidencia de pruebas | ✅ (49/49; inspección con 7 hallazgos corregidos en 8.2b, decisiones 83–84) |
-| 26 | 8.3 · PPT | 📝 |
+| 26 | 8.3 · PPT | ✅ |
 | 27 | 8.4 · Guion de la demo | 📝 |
 
 **Fase 5 (plan del 26/11):** entrega en menos de 3 semanas → 5.0–5.5 son lo que se ve en la demo; 5.6 y 5.7 solo si hay tiempo. Reglas comunes:
