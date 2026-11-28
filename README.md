@@ -164,6 +164,7 @@ docs/             # Hoja de ruta, contexto y decisiones, capturas
 
 - **Presentación del Proyecto Final** (14 diapositivas, descargable como .pptx o PDF): https://claude.ai/artifact/5BEkvJMrYegnFMSVrpU8qa
 - **Pruebas de funcionamiento:** [`docs/PRUEBAS.md`](docs/PRUEBAS.md) · 49/49 casos pasan.
+- **Entrega y guion de la demo:** [`docs/DEMO.md`](docs/DEMO.md).
 - **Evaluación de usabilidad:** [`docs/USABILIDAD.md`](docs/USABILIDAD.md) · recorrido cognitivo + heurísticas de Nielsen; 7 hallazgos confirmados y corregidos.
 
 ## Documentación y diseño
@@ -179,7 +180,7 @@ docs/             # Hoja de ruta, contexto y decisiones, capturas
 - [x] Fase 5: backend con Supabase (Auth, datos, tiempo real, Storage, cron)
 - [x] Fase 6: mapa real, ubicación, mapa interactivo y notificaciones locales
 - [x] Fase 7: IA (reporte con tus palabras y asistente de viaje)
-- [ ] Fase 8: entrega (README, pruebas, PPT y demo)
+- [x] Fase 8: entrega (README, pruebas, PPT y demo)
 
 ## Problemas comunes
 
