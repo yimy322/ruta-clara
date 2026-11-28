@@ -5,7 +5,7 @@ import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TextInput, View
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useEstilos, useTema } from "@/context/TemaContext";
-import { BarraProgreso, Button, Header, ListItem } from "@/components";
+import { AvisoIA, BarraProgreso, Button, Header, ListItem } from "@/components";
 import { CALLE_USUARIO } from "@/config/simulacion";
 import { useReporte } from "@/context/ReporteContext";
 import { buscarLineas, getLineasSugeridas, getUbicacionUsuario } from "@/data/repositorio";
@@ -117,6 +117,7 @@ export default function ElegirLinea() {
 
       <View style={styles.arriba}>
         <BarraProgreso progreso={1 / 3} />
+        <AvisoIA />
         <View style={styles.buscador}>
           <Search color={colors.inkMuted} size={sizes.iconGlyph} />
           <TextInput

@@ -26,6 +26,7 @@ import {
   getUnidadesEnVivo,
 } from "@/data/repositorio";
 import { useReportesEnVivo } from "@/hooks/useReportesEnVivo";
+import { useNotificaciones } from "@/context/NotificacionesContext";
 import { useEstilos, useTema } from "@/context/TemaContext";
 import { usePermisoUbicacion } from "@/hooks/usePermisoUbicacion";
 import { opacity, radii, sizes, spacing, type Tema } from "@/theme";
@@ -41,6 +42,8 @@ export default function Inicio() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const permiso = usePermisoUbicacion();
+  // El punto de la campana sigue a los avisos sin leer, como la tab Alertas (hallazgo 7, 8.2b)
+  const { noLeidas } = useNotificaciones();
   const mapa = useRef<MapaRef>(null);
 
   const [usuario, setUsuario] = useState<Coordenada>();
@@ -147,10 +150,10 @@ export default function Inicio() {
             <View>
               <IconButton
                 icon={<Bell />}
-                accessibilityLabel="Alertas, hay novedades"
+                accessibilityLabel={noLeidas > 0 ? "Alertas, hay novedades" : "Alertas"}
                 onPress={() => router.navigate("/alertas")}
               />
-              <View style={styles.punto} />
+              {noLeidas > 0 && <View style={styles.punto} />}
             </View>
           </View>
 

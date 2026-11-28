@@ -382,6 +382,8 @@ export type BorradorReporte = {
   anonimo?: boolean;
   nota?: string;
   fotoUri?: string;
+  // Lo armó la IA desde un texto (7.1): los pasos muestran AvisoIA
+  deIA?: boolean;
 };
 
 // Línea para elegir al reportar (F2_02)

@@ -1,3 +1,4 @@
+export { AvisoIA } from "./AvisoIA";
 export { Avatar } from "./Avatar";
 export { BottomNav, type BottomNavTab } from "./BottomNav";
 export { BannerUbicacion } from "./BannerUbicacion";

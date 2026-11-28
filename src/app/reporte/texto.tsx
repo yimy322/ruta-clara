@@ -1,6 +1,6 @@
 import { useRouter, type Href } from "expo-router";
 import { useState } from "react";
-import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button, CampoIA, Header, MENSAJES_ERROR_IA } from "@/components";
@@ -77,7 +77,7 @@ export default function ReporteConTexto() {
       const { cambios, paso } = destino(limpio, ia);
       reiniciar();
       // Sin campos vacíos: los pasos muestran solo lo que la IA entendió
-      actualizar(Object.fromEntries(Object.entries(cambios).filter(([, valor]) => valor !== undefined)));
+      actualizar({ ...Object.fromEntries(Object.entries(cambios).filter(([, valor]) => valor !== undefined)), deIA: true });
       router.push(paso);
     } catch (error) {
       mostrarAviso(MENSAJES_ERROR_IA[error instanceof ErrorIA ? error.motivo : "sin-red"]);
@@ -90,36 +90,42 @@ export default function ReporteConTexto() {
     <SafeAreaView style={styles.screen} edges={["left", "right", "bottom"]}>
       <Header eyebrow="Reporte con IA" title="Cuéntalo con tus palabras" />
 
-      <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
-        <Text style={[typography.body, styles.muted]}>
-          Escribe o dicta qué pasa y armamos el reporte por ti. Tú lo revisas antes de enviarlo.
-        </Text>
+      {/* El botón del pie sube con el teclado (hallazgo 2, 8.2b) */}
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+          <Text style={[typography.body, styles.muted]}>
+            Escribe o dicta qué pasa y armamos el reporte por ti. Tú lo revisas antes de enviarlo.
+          </Text>
 
-        <CampoIA
-          valor={texto}
-          onCambiar={(valor) => {
-            setTexto(valor);
-            setAviso(null);
-          }}
-          placeholder="Ej.: La 50 viene llena por Javier Prado"
-          accessibilityLabel="Tu reporte"
-          enviando={enviando}
-          textoEnviando="Entendiendo tu reporte…"
-          aviso={aviso}
-          etiquetaAlternativa="Reportar paso a paso"
-          onAlternativa={() => router.back()}
-        />
-      </ScrollView>
+          <CampoIA
+            valor={texto}
+            onCambiar={(valor) => {
+              setTexto(valor);
+              setAviso(null);
+            }}
+            placeholder="Ej.: La 50 viene llena por Javier Prado"
+            accessibilityLabel="Tu reporte"
+            enviando={enviando}
+            textoEnviando="Entendiendo tu reporte…"
+            aviso={aviso}
+            etiquetaAlternativa="Reportar paso a paso"
+            onAlternativa={() => router.back()}
+          />
+        </ScrollView>
 
-      <View style={styles.pie}>
-        <Button label="Armar reporte" onPress={armar} disabled={!texto.trim() || enviando} fullWidth />
-      </View>
+        <View style={styles.pie}>
+          <Button label="Armar reporte" onPress={armar} disabled={!texto.trim() || enviando} fullWidth />
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const crearEstilos = ({ colors }: Tema) =>
   StyleSheet.create({
+    flex: {
+      flex: 1,
+    },
     screen: {
       flex: 1,
       backgroundColor: colors.surface,

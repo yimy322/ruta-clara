@@ -2,7 +2,7 @@ import { Alert, Linking, ScrollView, StyleSheet, Text, View } from "react-native
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useEstilos, useTema } from "@/context/TemaContext";
-import { BotonMantener, Button, Header, OpcionRadio, Toggle } from "@/components";
+import { AvisoIA, BotonMantener, Button, Header, OpcionRadio, Toggle } from "@/components";
 import { useReporte } from "@/context/ReporteContext";
 import { useEnviarReporte } from "@/hooks/useEnviarReporte";
 import { spacing, type Tema } from "@/theme";
@@ -50,6 +50,7 @@ export default function ReporteSeguridad() {
 
       {/* Con scroll por si no entra en pantallas chicas */}
       <ScrollView contentContainerStyle={styles.contenido}>
+        <AvisoIA />
         <View style={styles.opciones} accessibilityRole="radiogroup">
           {OPCIONES.map((opcion) => (
             <OpcionRadio

@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useEstilos, useTema } from "@/context/TemaContext";
-import { Button, Chip, Header, ListItem, Mapa, OpcionGrande, Tile } from "@/components";
+import { AvisoIA, Button, Chip, Header, ListItem, Mapa, OpcionGrande, Tile } from "@/components";
 import { useReporte } from "@/context/ReporteContext";
 import {
   getLineasPorParadero,
@@ -111,6 +111,7 @@ export default function ReporteParadero() {
       />
 
       <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+        <AvisoIA />
         {lista === "paraderos" && (
           <View style={styles.lista}>
             {paraderos.map((p) => (

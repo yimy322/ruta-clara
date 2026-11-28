@@ -75,7 +75,6 @@ export default function PanelReporte() {
             <Tile
               label="Ubicación de combi"
               icon={<Bus />}
-              state="selected"
               fill
               onPress={() => empezar({ tipo: "ubicacion", modo: "ubicacion" }, "/reporte/linea")}
             />

@@ -22,13 +22,14 @@ import { Button, Chip, EstadoPantalla, IconButton, ListItem, useToast } from "@/
 import { CALLE_USUARIO } from "@/config/simulacion";
 import {
   buscarDestinos,
+  buscarParaderos,
   getDestinosComunes,
   getDestinosRecientes,
   getLugaresGuardados,
   sugerirDestino,
 } from "@/data/repositorio";
 import { borderWidths, opacity, radii, sizes, spacing, type Tema } from "@/theme";
-import type { Destino, LugarGuardado } from "@/types";
+import type { Destino, LugarGuardado, Paradero } from "@/types";
 import { partirCoincidencia } from "@/utils/formato";
 
 const ICONO_LUGAR: Record<LugarGuardado["nombre"], LucideIcon> = {
@@ -43,6 +44,8 @@ const DEBOUNCE_MS = 250;
 type Resultado = {
   consulta: string;
   destinos: Destino[];
+  // Paraderos por nombre, para abrir su detalle (hallazgo 6, 8.2b)
+  paraderos: Paradero[];
   // Destino más parecido cuando no hay resultados (E1)
   sugerencia: Destino | null;
 };
@@ -99,10 +102,10 @@ export default function Buscar() {
     let activo = true;
     const timer = setTimeout(() => {
       (async () => {
-        const destinos = await buscarDestinos(consulta);
-        const sugerencia = destinos.length === 0 ? await sugerirDestino(consulta) : null;
+        const [destinos, paraderos] = await Promise.all([buscarDestinos(consulta), buscarParaderos(consulta)]);
+        const sugerencia = destinos.length === 0 && paraderos.length === 0 ? await sugerirDestino(consulta) : null;
         if (activo) {
-          setResultado({ consulta, destinos, sugerencia });
+          setResultado({ consulta, destinos, paraderos, sugerencia });
         }
       })();
     }, DEBOUNCE_MS);
@@ -121,13 +124,14 @@ export default function Buscar() {
   };
 
   const vigente = resultado?.consulta === consulta;
+  const sinResultados = !!resultado && resultado.destinos.length === 0 && resultado.paraderos.length === 0;
 
   const renderSugerencias = () => {
     // Todavía no hay respuesta para lo escrito (o la anterior no sirve de guía)
-    if (!resultado || (!vigente && resultado.destinos.length === 0)) {
+    if (!resultado || (!vigente && sinResultados)) {
       return <ActivityIndicator style={styles.cargando} color={colors.ink} />;
     }
-    if (resultado.destinos.length === 0) {
+    if (sinResultados) {
       // E1 · Búsqueda sin resultados
       const { sugerencia } = resultado;
       return (
@@ -169,16 +173,34 @@ export default function Buscar() {
         </EstadoPantalla>
       );
     }
-    return resultado.destinos.map((destino, i) => (
-      <ListItem
-        key={destino.id}
-        badge={<LocateFixed />}
-        title={tituloResaltado(destino.nombre, resultado.consulta, typography)}
-        subtitle={destino.distrito}
-        destacado={i === 0}
-        onPress={() => irARutas(destino.nombre)}
-      />
-    ));
+    return (
+      <>
+        {resultado.destinos.map((destino, i) => (
+          <ListItem
+            key={destino.id}
+            badge={<LocateFixed />}
+            title={tituloResaltado(destino.nombre, resultado.consulta, typography)}
+            subtitle={destino.distrito}
+            destacado={i === 0}
+            onPress={() => irARutas(destino.nombre)}
+          />
+        ))}
+        {resultado.paraderos.length > 0 && (
+          <>
+            <Text style={[typography.overline, styles.muted, styles.seccion]}>Paraderos</Text>
+            {resultado.paraderos.map((paradero) => (
+              <ListItem
+                key={paradero.id}
+                badge={<MapPin />}
+                title={tituloResaltado(paradero.nombre, resultado.consulta, typography)}
+                subtitle={paradero.distrito}
+                onPress={() => router.push({ pathname: "/paradero/[id]", params: { id: paradero.id } })}
+              />
+            ))}
+          </>
+        )}
+      </>
+    );
   };
 
   return (
@@ -238,7 +260,7 @@ export default function Buscar() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.contenido}>
         {consulta ? (
           <>
-            {!(vigente && resultado?.destinos.length === 0) && (
+            {!(vigente && sinResultados) && resultado?.destinos.length !== 0 && (
               <Text style={[typography.overline, styles.muted, styles.seccion]}>Sugerencias</Text>
             )}
             {renderSugerencias()}

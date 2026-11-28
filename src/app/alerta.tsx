@@ -137,11 +137,11 @@ export default function Alerta() {
           return;
         }
         // En edición, las rutas del paradero de la alerta: sigue siendo "del paradero"
-        const opciones = await getOpcionesRutaAlerta(alerta?.paraderoId ?? paraderoId);
+        const opciones = await getOpcionesRutaAlerta(alerta?.paraderoId ?? paraderoId, alerta ? undefined : destinoId);
         if (!activo) {
           return;
         }
-        // Con destino sugerido, la primera ruta favorita que llega ahí; si ninguna llega, hay que elegir
+        // Con destino sugerido, la primera ruta que llega ahí (favorita o del destino); si ninguna llega, hay que elegir
         const sugerida = destinoId ? opciones.find((opcion) => opcion.destino.id === destinoId) : opciones[0];
         const ruta = alerta ? claveAlerta(alerta) : sugerida && claveRuta(sugerida);
         const base = alerta

@@ -7,7 +7,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { usePreferencias } from "@/context/PreferenciasContext";
 import { useEstilos, useTema } from "@/context/TemaContext";
-import { Button, Chip, Header, IconButton } from "@/components";
+import { AvisoIA, Button, Chip, Header, IconButton } from "@/components";
 import { useReporte } from "@/context/ReporteContext";
 import { getUbicacionUsuario, getViaCercana } from "@/data/repositorio";
 import { useEnviarReporte } from "@/hooks/useEnviarReporte";
@@ -129,6 +129,7 @@ export default function ReporteTransito() {
       />
 
       <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+        <AvisoIA />
         {editando && (
           <TextInput
             value={textoEditado}

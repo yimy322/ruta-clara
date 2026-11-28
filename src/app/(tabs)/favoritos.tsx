@@ -1,5 +1,5 @@
 import { useFocusEffect, useRouter } from "expo-router";
-import { Bell, Check, Pencil, Plus, Star, X } from "lucide-react-native";
+import { Bell, Check, MessageSquareText, Pencil, Plus, Star, X } from "lucide-react-native";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -198,6 +198,13 @@ export default function Favoritos() {
               <>
                 <Button label="Buscar un paradero cercano" onPress={abrirParaderoCercano} fullWidth />
                 <Button label="Buscar una ruta" variant="secondary" onPress={() => router.push("/buscar")} fullWidth />
+                <Button
+                  label="Crear alerta con tus palabras"
+                  variant="tertiary"
+                  icon={<MessageSquareText />}
+                  onPress={() => router.push("/asistente")}
+                  fullWidth
+                />
               </>
             }
           />
@@ -321,6 +328,13 @@ export default function Favoritos() {
 
           <View style={styles.anadir}>
             <Button label="Añadir favorito" variant="secondary" icon={<Plus />} onPress={anadir} />
+            {/* El asistente (7.2) también desde aquí, donde viven las alertas (hallazgo 3, 8.2b) */}
+            <Button
+              label="Crear alerta con tus palabras"
+              variant="tertiary"
+              icon={<MessageSquareText />}
+              onPress={() => router.push("/asistente")}
+            />
           </View>
         </ScrollView>
       )}
@@ -372,6 +386,7 @@ const crearEstilos = ({ colors }: Tema) =>
       paddingVertical: spacing.md,
     },
     anadir: {
+      gap: spacing.sm,
       paddingHorizontal: spacing.lg,
       paddingTop: spacing.md,
       paddingBottom: spacing.sm,

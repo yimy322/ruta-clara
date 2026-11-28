@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { AccessibilityInfo, ScrollView, StyleSheet, Text, View } from "react-native";
+import { AccessibilityInfo, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button, CampoIA, Header, MENSAJES_ERROR_IA } from "@/components";
@@ -69,37 +69,43 @@ export default function Asistente() {
     <SafeAreaView style={styles.screen} edges={["left", "right", "bottom"]}>
       <Header eyebrow="Asistente con IA" title="¿A dónde quieres ir?" />
 
-      <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
-        <Text style={[typography.body, styles.muted]}>
-          Cuéntame a dónde vas o cuándo quieres que te avise. Te muestro las rutas o preparo la alerta para que la
-          revises.
-        </Text>
+      {/* El botón del pie sube con el teclado (hallazgo 2, 8.2b) */}
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView contentContainerStyle={styles.contenido} keyboardShouldPersistTaps="handled">
+          <Text style={[typography.body, styles.muted]}>
+            Cuéntame a dónde vas o cuándo quieres que te avise. Te muestro las rutas o preparo la alerta para que la
+            revises.
+          </Text>
 
-        <CampoIA
-          valor={texto}
-          onCambiar={(valor) => {
-            setTexto(valor);
-            setAviso(null);
-          }}
-          placeholder="Ej.: Quiero ir al Jockey Plaza · Avísame para ir al trabajo a las 7:30"
-          accessibilityLabel="Tu viaje"
-          enviando={enviando}
-          textoEnviando="Preparando tu viaje…"
-          aviso={aviso}
-          etiquetaAlternativa="Buscar a mano"
-          onAlternativa={() => router.back()}
-        />
-      </ScrollView>
+          <CampoIA
+            valor={texto}
+            onCambiar={(valor) => {
+              setTexto(valor);
+              setAviso(null);
+            }}
+            placeholder="Ej.: Quiero ir al Jockey Plaza · Avísame para ir al trabajo a las 7:30"
+            accessibilityLabel="Tu viaje"
+            enviando={enviando}
+            textoEnviando="Preparando tu viaje…"
+            aviso={aviso}
+            etiquetaAlternativa="Buscar a mano"
+            onAlternativa={() => router.back()}
+          />
+        </ScrollView>
 
-      <View style={styles.pie}>
-        <Button label="Preparar" onPress={preparar} disabled={!texto.trim() || enviando} fullWidth />
-      </View>
+        <View style={styles.pie}>
+          <Button label="Preparar" onPress={preparar} disabled={!texto.trim() || enviando} fullWidth />
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
 const crearEstilos = ({ colors }: Tema) =>
   StyleSheet.create({
+    flex: {
+      flex: 1,
+    },
     screen: {
       flex: 1,
       backgroundColor: colors.surface,

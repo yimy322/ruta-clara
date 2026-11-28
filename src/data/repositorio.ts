@@ -347,6 +347,13 @@ export async function buscarDestinos(texto: string): Promise<Destino[]> {
   return destinos.filter((destino) => normalizar(destino.nombre).includes(consulta));
 }
 
+// Paraderos cuyo nombre contiene lo escrito (F1_05; hallazgo 6, 8.2b)
+export async function buscarParaderos(texto: string): Promise<Paradero[]> {
+  await esperar();
+  const consulta = normalizar(texto);
+  return paraderos.filter((paradero) => normalizar(paradero.nombre).includes(consulta));
+}
+
 // Distancia de edición (Levenshtein): cuántas letras hay que cambiar,
 // agregar o quitar para pasar de `a` a `b`
 function distanciaEdicion(a: string, b: string): number {
@@ -1119,7 +1126,9 @@ const llegaAlDestino = (linea: Linea, subidaId: string, destino: Destino) =>
 // y a los que llega desde ese paradero. Paraderos de subida: con paraderoId,
 // solo ese; si no, los favoritos (con todas sus líneas) y, para las líneas
 // favoritas, el paradero de su recorrido más cercano al usuario.
-export async function getOpcionesRutaAlerta(paraderoId?: string): Promise<OpcionRutaAlerta[]> {
+// Con `destinoId` (asistente, 7.2) suma las líneas que llegan a ese destino,
+// para que haya ruta aunque el usuario no tenga favoritos (hallazgo 1, 8.2b).
+export async function getOpcionesRutaAlerta(paraderoId?: string, destinoId?: string): Promise<OpcionRutaAlerta[]> {
   const [, ubicacion] = await Promise.all([esperar(), obtenerUbicacion()]);
   const subidas: { linea: Linea; paradero: Paradero }[] = [];
 
@@ -1132,7 +1141,8 @@ export async function getOpcionesRutaAlerta(paraderoId?: string): Promise<Opcion
   }
 
   if (!paraderoId) {
-    for (const linea of lineas.filter((l) => favoritas.has(l.id))) {
+    const alDestino = new Set(destinoId ? (rutasPorDestino[destinoId] ?? []).map((ruta) => ruta.lineaId) : []);
+    for (const linea of lineas.filter((l) => favoritas.has(l.id) || alDestino.has(l.id))) {
       const recorrido = linea.recorridoIda.flatMap((id) => paraderos.find((p) => p.id === id) ?? []);
       const paradero = masCercano(ubicacion.lat, ubicacion.lng, recorrido);
       if (paradero) {

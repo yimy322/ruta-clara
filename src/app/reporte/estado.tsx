@@ -5,7 +5,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useEstilos, useTema } from "@/context/TemaContext";
-import { BarraProgreso, Button, Header, Segmented, Tile } from "@/components";
+import { AvisoIA, BarraProgreso, Button, Header, Segmented, Tile } from "@/components";
 import { useReporte } from "@/context/ReporteContext";
 import { useViaje } from "@/context/ViajeContext";
 import { getLinea } from "@/data/repositorio";
@@ -83,6 +83,7 @@ export default function EstadoUnidad() {
 
       <ScrollView contentContainerStyle={styles.contenido}>
         <BarraProgreso progreso={2 / 3} />
+        <AvisoIA />
 
         <Text style={[typography.bodyStrong, styles.ink]}>¿Estás…?</Text>
         <Segmented opciones={EN_UNIDAD} valor={enUnidad} onChange={(valor) => actualizar({ enUnidad: valor })} />
