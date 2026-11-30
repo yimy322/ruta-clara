@@ -148,5 +148,5 @@ Ver `docs/PRUEBAS.md`: **49 / 49** casos pasan (28/11/2026).
 
 - Método: inspección (recorrido cognitivo + heurísticas de Nielsen) y su limitación (sin usuarios reales; la prueba con usuarios es trabajo futuro).
 - Pasos por tarea: T1 8 · T2 5 · T3 4 · T4 5 · T5 5.
-- Hallazgos confirmados por severidad (7: dos de sev. 3, tres de sev. 2, dos de sev. 1), y los 2 o 3 principales con su mejora aplicada.
+- Hallazgos confirmados por severidad (7: dos de sev. 3, tres de sev. 2, dos de sev. 1), y los 7 con su mejora aplicada.
 - Resultado de `docs/PRUEBAS.md`: 49 / 49.

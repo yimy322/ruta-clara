@@ -40,9 +40,19 @@ La evidencia de pruebas va dentro del repositorio (`docs/PRUEBAS.md`, `docs/USAB
   - **Refrescar** los datos de demo, para que los reportes digan «hace X min». El cron `refrescar-demo` también lo hace cada 30 min.
 - [ ] Cuota de IA disponible: no hacer más de 30 pruebas de IA ese día.
 - [ ] Borrar la alerta de ensayo de las 7:30 si existe, para crearla en vivo.
-- [ ] Notificaciones y sonido activados; modo «No molestar» apagado.
+- [ ] Notificaciones y sonido activados; modo de concentración «Demo» activo (solo deja pasar Expo Go, así no aparecen avisos de otras apps).
 - [ ] Brillo alto, y el iPhone proyectado o con la cámara del aula, si se puede.
 - [ ] La presentación abierta en la laptop, en la diapositiva 14 («Demo en vivo»).
+
+### Compartir el iPhone en Zoom (PC con Fedora)
+Zoom en Linux no ofrece «Compartir iPhone por AirPlay», así que la pantalla del iPhone se refleja en la PC con **UxPlay** y se comparte esa ventana.
+
+- [ ] Instalado una vez: `sudo dnf install uxplay` y el FFmpeg completo de RPM Fusion (`sudo dnf swap ffmpeg-free ffmpeg --allowerasing`). Sin este último la imagen sale con píxeles de colores.
+- [ ] En la PC: `uxplay -n "RutaClara-PC" -nh -avdec -s 3840x2160` (si se traba, `-s 2560x1440`).
+- [ ] En el iPhone, en el mismo wifi que la PC: Centro de control → **Duplicar pantalla** → RutaClara-PC.
+- [ ] En Zoom: Compartir pantalla → la ventana de UxPlay, maximizada, sin «Optimizar para video».
+- [ ] Al terminar: Duplicar pantalla → Detener, y Ctrl+C en la terminal.
+- Si UxPlay falla: unir el iPhone a la reunión con la app Zoom (sin audio, para evitar eco) y usar Compartir → Pantalla.
 
 **Plan B:**
 - **Sin wifi:** usar el hotspot del iPhone.
@@ -73,6 +83,7 @@ La evidencia de pruebas va dentro del repositorio (`docs/PRUEBAS.md`, `docs/USAB
 | Pregunta | Respuesta |
 |---|---|
 | ¿Los carros son reales? | Las líneas, paraderos y reportes son datos de prueba en Supabase; el movimiento de las unidades y el tiempo estimado se simulan. Los reportes que hacen los usuarios sí son reales y llegan en tiempo real. |
+| ¿Quién registra los paraderos? | Nadie desde la app: son un catálogo en Supabase (tabla `paraderos`, solo lectura para la app), cargado con datos de prueba. Los usuarios los marcan como favoritos, reportan la espera y crean alertas. En una versión real vendrían de datos abiertos (ATU u OpenStreetMap), con propuestas de los pasajeros revisadas antes de publicarse. |
 | ¿Por qué Gemini? | Tiene un plan gratuito, como pidió el curso. Corre detrás de una Edge Function: la clave nunca está en la app, hay un límite de 30 usos por día y las respuestas se validan en el servidor. |
 | ¿Qué pasa si la IA se equivoca? | Solo propone: abre el paso de siempre con las opciones marcadas y el usuario confirma o corrige. Si no entiende, ofrece el camino paso a paso. |
 | ¿Por qué es un agente? | Interpreta el pedido, decide entre dos acciones (buscar rutas o crear una alerta) y la ejecuta abriendo la pantalla con los datos llenos. |
